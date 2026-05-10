@@ -486,6 +486,7 @@
                 <button class="nav-btn active" onclick="showSection('dashboard')">Dashboard</button>
                 <button class="nav-btn" onclick="showSection('cars')">Manage Cars</button>
                 <button class="nav-btn" onclick="showSection('bookings')">Bookings</button>
+                <button class="nav-btn" onclick="location.href='index.html'">Customer Portal</button>
                 <button class="nav-btn" onclick="handleLogout()">Logout</button>
             </div>
         </div>
@@ -754,7 +755,7 @@
         async function loadStatistics() {
             try {
                 const carsRes = await fetch(`${API_BASE_URL}/cars/all`);
-                const bookingsRes = await fetch(`${API_BASE_URL}/bookings`);
+                const bookingsRes = await fetch(`${API_BASE_URL}/bookings/all`);
                 
                 if (carsRes.ok && bookingsRes.ok) {
                     const cars = await carsRes.json();
@@ -813,7 +814,7 @@
             bookingsList.innerHTML = '<div class="loading">Loading bookings...</div>';
 
             try {
-                const response = await fetch(`${API_BASE_URL}/bookings`);
+                const response = await fetch(`${API_BASE_URL}/bookings/all`);
                 if (!response.ok) throw new Error('Failed to load bookings');
                 
                 const bookings = await response.json();
